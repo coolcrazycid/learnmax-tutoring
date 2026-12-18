@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnMax Tutoring</title>
+<meta name="claude:search" content="A one-page website for LearnMax Tutoring, a peer-to-peer math tutoring service for Algebra 1 to Precalculus students. Visitors read the tutoring session schedule, who it serves and pricing, sign up, book weekly lessons, message a tutor, refer a friend and view a parent progress dashboard. Navy and orange landing page with a parabola logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;
+--navy:#1e2650;--ink:#0d1230;--orange:#e1571f;--sun:#ffcc33;--sky:#8fc1ff;--pink:#ff8fb1;--paper:#ffffff;--soft:#f1f3fb;--mute:#3b4266;--line:#0d1230;
+--bd:3px solid var(--ink);--sh:7px 7px 0 var(--ink);--r:18px;
+--grid:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/28px 28px;
+--grid-d:linear-gradient(#0d123014 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#0d123014 1px,transparent 1px) 0 0/28px 28px;
+--dots:radial-gradient(#0d123026 2px,transparent 2.5px) 0 0/22px 22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Schibsted Grotesk",Inter,system-ui,sans-serif;line-height:1.02;margin:0}
+h1{font-size:clamp(48px,9vw,112px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5.6vw,64px);font-weight:800;letter-spacing:-.015em;margin-bottom:18px}
+h3{font-size:21px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;position:relative}
+section{padding:88px 0;position:relative;overflow:hidden;border-bottom:var(--bd)}
+.lede{font-size:19px;color:var(--mute);max-width:62ch}
+.hand{font-family:Caveat,cursive;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* shared components */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;font:800 17px "Schibsted Grotesk",sans-serif;text-decoration:none;border:var(--bd);box-shadow:4px 4px 0 var(--ink);cursor:pointer;background:var(--paper);color:var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.o{background:var(--orange);color:#fff}
+.btn.g{background:var(--sun);color:var(--ink)}
+.btn.s{min-height:42px;padding:0 16px;font-size:15px}
+.btn.line{background:var(--paper)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.slot:focus-visible,.fam:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.card,.panel,.why div,.offer,.plan,form,.item,.kpis div,.chat{background:var(--paper);color:var(--ink);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+.pill{font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:3px 10px;background:var(--sun);white-space:nowrap}
+.pill.ok{background:#3ccf7a;color:var(--ink)}
+.sticker{position:absolute;z-index:2;display:grid;place-items:center;text-align:center;border:var(--bd);box-shadow:5px 5px 0 var(--ink);font:800 20px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);pointer-events:none}
+.sticker small{display:block;font:700 13px Inter,sans-serif;margin-top:3px}
+.deco{position:absolute;pointer-events:none;font:800 clamp(60px,10vw,140px)/1 "Schibsted Grotesk",sans-serif;opacity:.16;user-select:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:var(--bd)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;text-decoration:none}
+.brand svg{width:40px;height:40px}
+header .brand svg{border-radius:10px;box-shadow:0 0 0 2px #fff}
+.brand small{display:block;font:700 11px/1 Inter,sans-serif;letter-spacing:.22em;opacity:.85}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:700;border:2px solid transparent}
+nav a:hover{border-color:#fff}
+nav a[aria-current=page]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+nav a.cta{background:var(--orange);color:#fff;border:2px solid #fff;box-shadow:3px 3px 0 #fff}
+@media(max-width:700px){nav{margin-left:0;width:100%;padding-bottom:10px;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+
+/* marquee */
+.ticker{background:var(--orange);color:#fff;border-bottom:var(--bd);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:0;padding:12px 0;animation:tick 32s linear infinite;font:800 22px "Schibsted Grotesk",sans-serif}
+.ticker span{padding:0 18px}
+.ticker span:nth-child(even){color:var(--sun)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{background:var(--navy);background-image:var(--grid);color:#fff;padding:64px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{color:#fff;text-shadow:5px 5px 0 var(--orange)}
+.hero .lede{color:#dfe3f7}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);border:var(--bd);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:6px 14px;font:800 20px/1.25 "Schibsted Grotesk",sans-serif;margin:22px 0 18px;transform:rotate(-2deg)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.facts div{background:var(--paper);color:var(--ink);border:var(--bd);border-radius:14px;box-shadow:5px 5px 0 var(--orange);padding:10px 16px}
+.facts div:nth-child(2){transform:rotate(1.5deg);box-shadow:5px 5px 0 var(--sky)}
+.facts div:nth-child(3){transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--sun)}
+.facts b{display:block;font:800 32px/1.05 "Schibsted Grotesk",sans-serif}
+.facts span{font-size:14px;font-weight:600;color:var(--mute)}
+.mark-bg{position:absolute;right:-90px;top:-70px;width:420px;height:420px;opacity:.14;transform:rotate(12deg);pointer-events:none}
+.hero .s1{right:-14px;top:-26px;width:112px;height:112px;border-radius:50%;background:var(--sun);transform:rotate(10deg)}
+.hero .s2{left:-18px;bottom:-30px;padding:12px 16px;border-radius:14px;background:var(--pink);transform:rotate(-6deg)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .s1{right:6px}}
+
+/* session card */
+.card{padding:26px;position:relative;box-shadow:10px 10px 0 var(--orange)}
+.card h3{font-size:24px}
+.bar{display:flex;height:22px;border:var(--bd);border-radius:99px;overflow:hidden;margin:16px 0 20px}
+.bar i{display:block;border-right:3px solid var(--ink)}
+.bar i:last-child{border-right:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:start}
+.steps .min{font:800 15px/1 "Schibsted Grotesk",sans-serif;color:#fff;border:2px solid var(--ink);border-radius:10px;padding:9px 0;text-align:center}
+.steps b{display:block;font:800 17px "Schibsted Grotesk",sans-serif}
+.steps p{margin:2px 0 0;font-size:15px;color:var(--mute);line-height:1.45}
+
+/* serve */
+#serve{background:var(--sun);background-image:var(--dots)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.cols>div{background:var(--paper);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.cols>div:nth-child(2){box-shadow:7px 7px 0 var(--orange)}
+.cols h2{font-size:clamp(30px,4vw,44px)}
+.ticks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}
+.ticks li{padding-left:40px;position:relative;font-size:17px;font-weight:500}
+.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+
+/* mission */
+.mission{background:var(--orange);background-image:var(--grid);color:#fff}
+.mission .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.mission .wrap>div{background:var(--navy);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.mission .wrap>div:nth-child(2){transform:rotate(.8deg)}
+.mission .wrap>div:nth-child(1){transform:rotate(-.8deg)}
+.mission blockquote{margin:0;font:800 clamp(24px,3vw,34px)/1.2 "Schibsted Grotesk",sans-serif}
+.lbl{display:inline-block;font:800 15px Inter,sans-serif;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:4px 14px;margin-bottom:16px}
+@media(max-width:780px){.mission .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* different */
+#why{background:var(--sky);background-image:var(--grid-d)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:28px}
+.why div{padding:26px}
+.why div:nth-child(3n+1){box-shadow:7px 7px 0 var(--orange)}
+.why div:nth-child(3n+2){box-shadow:7px 7px 0 var(--navy)}
+.why div:nth-child(3n){box-shadow:7px 7px 0 var(--pink)}
+.why h3{display:inline-block;background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:4px 10px;margin-bottom:12px}
+.why p{color:var(--mute);margin:0}
+
+/* pricing */
+#pricing{background:var(--navy);background-image:var(--grid);color:#fff}
+#pricing h2{color:#fff}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;margin-top:28px;align-items:start}
+@media(max-width:840px){.price{grid-template-columns:minmax(0,1fr)}}
+.plan{padding:34px;background:var(--sun);box-shadow:10px 10px 0 var(--orange);transform:rotate(-1deg)}
+.plan .amt{font:800 clamp(72px,10vw,104px)/1 "Schibsted Grotesk",sans-serif}
+.plan .amt small{font:700 20px Inter,sans-serif;color:var(--ink)}
+.plan ul{padding:0;margin:20px 0 26px;list-style:none;display:grid;gap:12px;font-weight:500}
+.plan li{padding-left:30px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
+.offers{display:grid;gap:18px}
+.offer{padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.offer:nth-child(odd){box-shadow:7px 7px 0 var(--orange)}
+.offer:nth-child(even){box-shadow:7px 7px 0 var(--sky)}
+.offer .n{display:grid;place-items:center;min-width:72px;height:72px;padding:0 8px;border:var(--bd);border-radius:50%;background:var(--sun);font:800 24px/1 "Schibsted Grotesk",sans-serif;color:var(--ink)}
+.offer:nth-child(2) .n{background:var(--pink)}.offer:nth-child(3) .n{background:var(--sky)}.offer:nth-child(4) .n{background:var(--orange);color:#fff}
+.offer p{margin:0;color:var(--mute)}
+
+/* find */
+#find{background:var(--paper);background-image:var(--dots)}
+#find .why div:nth-child(1){background:var(--sun)}#find .why div:nth-child(2){background:var(--pink)}#find .why div:nth-child(3){background:var(--sky)}
+#find .why h3{background:var(--paper)}
+#find .why p{color:var(--ink)}
+
+/* signup */
+.signup{background:var(--orange);background-image:var(--grid);color:#fff}
+.signup .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+@media(max-width:880px){.signup .wrap{grid-template-columns:minmax(0,1fr)}}
+.signup h2{font-size:clamp(56px,9vw,104px);text-shadow:5px 5px 0 var(--navy)}
+.signup .lede{color:#fff;font-weight:600}
+form{padding:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;box-shadow:10px 10px 0 var(--navy)}
+form .full{grid-column:1/-1}
+@media(max-width:540px){form{grid-template-columns:minmax(0,1fr);padding:20px}}
+label{font-weight:700;font-size:15px;display:grid;gap:6px;color:var(--ink)}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:var(--bd);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;min-height:50px}
+input:focus,select:focus,textarea:focus{background:#fffbe8}
+textarea{min-height:96px;resize:vertical}
+.msg{grid-column:1/-1;margin:0;font-weight:700;min-height:1.5em}
+.msg.ok{color:#14703c}.msg.err{color:#b3261e}
+.thanks{display:none;grid-column:1/-1;text-align:center;padding:24px 8px}
+.thanks h3{font-size:34px;margin-bottom:8px}
+.small{font-size:14px;color:var(--mute);margin:0}
+
+footer{padding:36px 0;background:var(--ink);color:#fff;font-weight:600}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .brand{color:#fff!important}
+
+/* portal pages */
+[hidden]{display:none!important}
+#portal{background:var(--soft);background-image:var(--grid-d)}
+.pbar{background:var(--sun);border-bottom:var(--bd);font-size:15px;font-weight:700}
+.pbar .wrap{padding-block:10px}
+.pbar:has(#modeNote:empty){display:none}
+.view{padding:56px 0 88px;border-bottom:0;overflow:visible}
+.view h2{text-shadow:4px 4px 0 var(--sun)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:26px}
+.tgrid{grid-template-columns:minmax(230px,1fr) minmax(0,2.2fr)}
+@media(max-width:780px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:24px;display:grid;gap:14px;align-content:start;margin-top:26px}
+.pgrid .panel{margin-top:0}
+.pgrid>.panel:nth-child(2){box-shadow:7px 7px 0 var(--orange)}
+.sub{font:800 20px "Schibsted Grotesk",sans-serif;display:flex;justify-content:space-between;gap:8px;margin:4px 0 0}
+.sub span{background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.day b{display:inline-block;font:800 15px "Schibsted Grotesk",sans-serif;background:var(--sky);border:2px solid var(--ink);border-radius:8px;padding:2px 8px;margin-bottom:8px}
+.slot{display:block;width:100%;min-height:44px;margin-bottom:8px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.slot:hover{background:#fff3c4}
+.slot[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:none;transform:translate(2px,2px)}
+.item{padding:12px 16px;display:grid;gap:4px;box-shadow:4px 4px 0 var(--ink)}
+.item .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute);margin:0}
+.quote{background:var(--sun);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;margin:6px 0 0;transform:rotate(-1deg)}
+.chat{gap:0;padding:0;overflow:hidden;max-width:860px;display:grid}
+.log{min-height:340px;max-height:60vh;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--paper);background-image:var(--dots)}
+.bub{max-width:78%;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:3px 3px 0 var(--ink);font-weight:500}
+.bub small{display:block;font-size:12px;font-weight:700;opacity:.8;margin-top:4px}
+.bub.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:var(--sun);color:var(--ink);border-bottom-left-radius:4px}
+.send{display:flex;gap:12px;padding:14px;border:0;border-top:var(--bd);border-radius:0;background:var(--sky);box-shadow:none;grid-template-columns:none}
+.send textarea{flex:1;min-height:52px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.samp{display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:700;margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:22px}
+.kpis div{padding:16px 18px}
+.kpis div:nth-child(1){background:var(--navy);color:#fff}.kpis div:nth-child(2){background:var(--sun)}.kpis div:nth-child(3){background:var(--orange);color:#fff}.kpis div:nth-child(4){background:var(--sky)}
+.kpis b{display:block;font:800 38px/1.05 "Schibsted Grotesk",sans-serif}
+.kpis span{font-size:14px;font-weight:700}
+.qb{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(0,3fr) 40px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.qb .t{height:20px;background:var(--soft);border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.qb .t i{display:block;height:100%;background:var(--orange);border-right:2px solid var(--ink)}
+.fam{width:100%;text-align:left;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 12px;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.fam[aria-current=true]{background:var(--sun)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+#famPane .panel{box-shadow:5px 5px 0 var(--sky)}
+#v-login .panel h2{text-shadow:4px 4px 0 var(--sun)}
+#refF{grid-template-columns:minmax(0,1fr);padding:24px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" rx="236" fill="#1e2650"/>
+    <path d="M222 768C318 492 404 340 512 340S706 492 802 768" fill="none" stroke="#fff" stroke-width="76" stroke-linecap="round"/>
+    <circle cx="512" cy="340" r="86" fill="#e1571f"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="LearnMax Tutoring home">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>LearnMax<small>TUTORING</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">Sessions</a>
+      <a href="#book">Book lessons</a>
+      <a href="#messages">Messages</a>
+      <a href="#dashboard">Parent dashboard</a>
+      <a class="cta" href="#signup">Sign up</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div id="home">
+<section class="hero">
+  <svg class="mark-bg" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>LearnMax Tutoring</h1>
+      <p class="tag">Max Out your learning with LearnMax tutoring</p>
+      <p class="lede">LearnMax tutoring provides peer to peer personalized tutoring that is learning centric at an affordable price.</p>
+      <div class="btns">
+        <a class="btn o" href="#signup">Sign up</a>
+        <a class="btn g" href="#how">Tutoring Session Schedule</a>
+      </div>
+      <div class="facts">
+        <div><b>$160</b><span>a month</span></div>
+        <div><b>2</b><span>hourly sessions a week</span></div>
+        <div><b>$20</b><span>per session</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="how" aria-label="Tutoring Session Schedule">
+      <span class="sticker s1" aria-hidden="true">$20<small>per session</small></span>
+      <span class="sticker s2" aria-hidden="true">One on One</span>
+      <h3>Tutoring Session Schedule</h3>
+      <div class="bar" aria-hidden="true">
+        <i style="flex:10;background:#8a93c4"></i>
+        <i style="flex:30;background:#1e2650"></i>
+        <i style="flex:15;background:#e1571f"></i>
+        <i style="flex:5;background:#f3a27f"></i>
+      </div>
+      <ol class="steps">
+        <li><span class="min" style="background:#8a93c4">~10 min</span><div><b>Part 1</b><p>Short recap of what happened during the last tutoring session and five question short quiz to see what the student has learned so far.</p></div></li>
+        <li><span class="min" style="background:#1e2650">~30 min</span><div><b>Part 2</b><p>Teach the student the content for the day by probing them and asking them constructive questions. Once the student figures out the concept by themselves, walk through a few examples with them.</p></div></li>
+        <li><span class="min" style="background:#e1571f">~15 min</span><div><b>Part 3</b><p>Give the student a very difficult question using the content that they learned that day. The question should be logic centric and integrate the concept. In addition, the question needs to be a real world application rather than a pure math question.</p></div></li>
+        <li><span class="min" style="background:#f3a27f;color:#141a36">~5 min</span><div><b>Part 4</b><p>Give a short introduction of the next concept by going over preliminarily concepts that the students need to know. Essentially, reminding the student of the previous concepts they need for the next lesson.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>Algebra 1</span> <span>Geometry</span> <span>Algebra 2</span> <span>Precalculus</span> <span>Bothell</span> <span>Mill Creek</span> <span>Online</span> <span>Public library</span> <span>Student’s house</span><span>Algebra 1</span> <span>Geometry</span> <span>Algebra 2</span> <span>Precalculus</span> <span>Bothell</span> <span>Mill Creek</span> <span>Online</span> <span>Public library</span> <span>Student’s house</span></div></div>
+
+<section id="serve">
+  <span class="deco" style="right:3%;top:10px" aria-hidden="true">x²</span>
+  <div class="wrap cols">
+    <div>
+      <h2>Who Do We Serve?</h2>
+      <ul class="ticks">
+        <li>Students in math levels from Algebra 1 to Precalculus</li>
+        <li>Located in Bothell and Mill Creek Washington</li>
+        <li>Have struggled with understanding math in the past but plan to take harder math courses in the future.</li>
+        <li>Have already paid a lot for other tutoring services but haven’t been successful.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What Will You Be Getting?</h2>
+      <ul class="ticks">
+        <li>Specialized format learning based format rather than a “cram” environment.</li>
+        <li>One on One tutoring where students are held accountable for their work.</li>
+        <li>Additional lesson plans, study resources, and a line of communication with the student’s tutor.</li>
+        <li>Creates a low stress environment when compared to other tutoring services.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <div>
+      <h3 class="lbl">Vision</h3>
+      <blockquote>To provide students with successful lives through skills that last a lifetime.</blockquote>
+    </div>
+    <div>
+      <h3 class="lbl">Mission</h3>
+      <blockquote>To teach struggling students mathematics through methods that preserve longevity and conceptual understanding over regurgitation of knowledge and memorization of steps.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <span class="deco" style="right:4%;top:20px" aria-hidden="true">√π</span>
+  <div class="wrap">
+    <h2>How is LearnMax Different</h2>
+    <div class="grid3 why">
+      <div><h3>Tutoring Chains (Kumon)</h3><p>Tutoring is one on one and the tutor adjusts to the needs and understanding of each student.</p></div>
+      <div><h3>Online Platforms</h3><p>Every student has the same local tutor every time which makes it easier to create a bond with a tutor and develops teaching consistency that is catered to each student.</p></div>
+      <div><h3>AI Tools</h3><p>A person to check understanding as well as keep students on track actively instead of reactively.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="soft">
+  <div class="wrap">
+    <h2>What Do We Charge You?</h2>
+    <div class="price">
+      <div class="plan">
+        <div class="amt">$160 <small>/ month</small></div>
+        <ul>
+          <li>Remain competitive in the market by charging $160 a month.</li>
+          <li>$160 dollars a month is 2 hourly sessions a week for that month or $20 per session.</li>
+        </ul>
+        <a class="btn o" href="#signup">Sign up</a>
+      </div>
+      <div class="offers">
+        <div class="offer"><span class="n">100</span><div><h3>Sales promotion</h3><p>The first 100 customers get the first five lessons at a discounted rate.</p></div></div>
+        <div class="offer"><span class="n">+1</span><div><h3>Referral program</h3><p>Refer somebody and you both get a discount. <a href="#referrals">Refer a friend</a></p></div></div>
+        <div class="offer"><span class="n">Free</span><div><h3>Learn our process</h3><p>Reach out on social media through free informational videos that help you understand our process.</p></div></div>
+        <div class="offer"><span class="n">+</span><div><h3>School partnerships</h3><p>Partner with low income schools to make tutoring accessible.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="find">
+  <span class="deco" style="right:4%;top:20px" aria-hidden="true">f(x)</span>
+  <div class="wrap">
+    <h2>Where Can You Find Us?</h2>
+    <div class="grid3 why">
+      <div><h3>Students</h3><p>Teens can easily contact us through our social media page to book lessons.</p></div>
+      <div><h3>Parents</h3><p>Parents or adults can contact us on our website or through our app in order to book lessons.</p></div>
+      <div><h3>Where we tutor</h3><p>Tutor online, at the students house or a public library.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div>
+      <h2>Sign up</h2>
+      <p class="lede">Max Out your learning with LearnMax tutoring</p>
+    </div>
+    <form id="f" novalidate>
+      <label>Parent or guardian name<input id="pname" name="pname" autocomplete="name" required></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Student's grade
+        <select id="grade" name="grade" required>
+          <option value="">Choose</option>
+          <option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option>
+        </select>
+      </label>
+      <label>Math class
+        <select id="course" name="course" required>
+          <option value="">Choose</option>
+          <option>Algebra 1</option><option>Geometry</option><option>Algebra 2</option><option>Precalculus</option><option>Other</option>
+        </select>
+      </label>
+      <label class="full">What do you need help with?<textarea id="goal" name="goal"></textarea></label>
+      <label>How did you hear about us?
+        <select id="source" name="source">
+          <option value="">Choose</option>
+          <option>Referral</option><option>Social media</option><option>School</option><option>Other</option>
+        </select>
+      </label>
+      <label>Referred by<input id="referrer" name="referrer"></label>
+      <div class="full"><button class="btn o" type="submit" id="go">Sign up</button></div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="thanks" id="thanks">
+        <h3>Thanks for signing up!</h3>
+        <p class="small" id="note"></p>
+        <button class="btn o" type="button" id="again">Sign up another student</button>
+      </div>
+    </form>
+  </div>
+</section>
+</div>
+<div id="portal" hidden>
+<div class="pbar"><div class="wrap"><span id="modeNote"></span></div></div>
+
+<section class="view" id="v-book" hidden>
+  <div class="wrap">
+    <h2>Book lessons</h2>
+    <p class="lede">$160 dollars a month is 2 hourly sessions a week for that month or $20 per session.</p>
+    <div class="pgrid">
+      <div class="panel">
+        <label>Student name<input id="bkStudent" autocomplete="off"></label>
+        <label>Location
+          <select id="bkLoc">
+            <option>Online</option><option>Student's house</option><option>Public library</option>
+          </select>
+        </label>
+        <h3 class="sub">Pick 2 weekly times <span id="bkCount">0 of 2</span></h3>
+        <div class="week" id="week"></div>
+        <button class="btn o" type="button" id="bkGo" disabled>Request these times</button>
+        <p class="msg" id="bkMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3 class="sub">My bookings</h3>
+        <div id="bkList"></div>
+        <p class="quote">Tutoring is scheduled first and other commitments fit around it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-messages" hidden>
+  <div class="wrap">
+    <h2>Message your tutor</h2>
+    <p class="lede">Additional lesson plans, study resources, and a line of communication with the student’s tutor.</p>
+    <div class="chat panel">
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="send" id="sendF">
+        <label class="sr" for="sendT">Message</label>
+        <textarea id="sendT" rows="2" placeholder="Write a message"></textarea>
+        <button class="btn o" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-dashboard" hidden>
+  <div class="wrap">
+    <h2 id="dashTitle">Parent dashboard</h2>
+    <p class="lede">Parents will receive weekly progress checks that help them understand what their students are learning and the student’s progress.</p>
+    <p class="samp" id="dbSample" hidden>Sample data until the first progress check is posted.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="pgrid">
+      <div class="panel">
+        <h3 class="sub">Recap quiz scores</h3>
+        <div id="bars"></div>
+      </div>
+      <div class="panel">
+        <h3 class="sub">Upcoming sessions</h3>
+        <div id="upc"></div>
+        <h3 class="sub">Latest from the tutor</h3>
+        <div id="lastMsg"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="sub">Weekly progress checks</h3>
+      <div id="checks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-login" hidden>
+  <div class="wrap">
+    <div class="pgrid">
+      <form class="panel" id="loginF" novalidate>
+        <h2>Log in</h2>
+        <label>Email<input id="lgEmail" type="email" autocomplete="username"></label>
+        <label>Password<input id="lgPass" type="password" autocomplete="current-password"></label>
+        <button class="btn o" type="submit">Log in</button>
+        <p class="msg" id="lgMsg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="panel">
+        <h3 class="sub">Demo accounts</h3>
+        <div id="demoAccts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-referrals" hidden>
+  <div class="wrap">
+    <h2>Referral program</h2>
+    <p class="lede">People are more likely to listen to their peers. Refer somebody to LearnMax tutoring and you both get a discount.</p>
+    <div class="pgrid">
+      <div class="panel">
+        <h3 class="sub">How it works</h3>
+        <div class="item"><div class="row"><b>1. Share LearnMax</b><span class="pill">You</span></div><span class="muted">Tell a friend or family about LearnMax tutoring.</span></div>
+        <div class="item"><div class="row"><b>2. They sign up</b><span class="pill">Your friend</span></div><span class="muted">They add your name in "Referred by" on the sign-up form.</span></div>
+        <div class="item"><div class="row"><b>3. You both get a discount</b><span class="pill ok">Both of you</span></div><span class="muted">The discount goes to you and the family you referred.</span></div>
+      </div>
+      <form class="panel" id="refF" novalidate>
+        <h3 class="sub">Refer somebody</h3>
+        <label>Your name<input id="rfMe" autocomplete="name"></label>
+        <label>Your email<input id="rfMeEmail" type="email" autocomplete="email"></label>
+        <label>Friend's name<input id="rfFriend" autocomplete="off"></label>
+        <label>Friend's email<input id="rfFriendEmail" type="email" autocomplete="off"></label>
+        <button class="btn o" type="submit">Send referral</button>
+        <p class="msg" id="rfMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-tutor" hidden>
+  <div class="wrap">
+    <h2>Tutor inbox</h2>
+    <p class="lede">Reply to families, confirm bookings and post weekly progress checks.</p>
+    <div class="pgrid tgrid">
+      <div class="panel"><h3 class="sub">Families</h3><div id="fams"></div></div>
+      <div class="panel" id="famPane"><p class="muted">Choose a family.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg><span>LearnMax<small>TUTORING</small></span></a>
+    <span>Max Out your learning with LearnMax tutoring</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('f');
+  const msg = document.getElementById('msg');
+  const thanks = document.getElementById('thanks');
+  const go = document.getElementById('go');
+  const fields = ['pname','email','grade','course','goal','source','referrer'];
+  const $ = id => document.getElementById(id);
+  let db = null, user = null;
+  if (window.claude?.use) {
+    window.claude.use('db').then(d => { db = d; }).catch(() => {});
+    window.claude.use('user').then(u => { user = u; }).catch(() => {});
+  }
+
+  const showForm = on => {
+    for (const el of f.children) if (el !== thanks) el.style.display = on ? '' : 'none';
+    thanks.style.display = on ? 'none' : 'block';
+  };
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    const v = {};
+    for (const k of fields) v[k] = $(k).type === 'checkbox' ? $(k).checked : $(k).value.trim();
+    if (!v.pname || !v.email || !v.grade || !v.course) { msg.className = 'msg err'; msg.textContent = 'Please fill in name, email, grade and class.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { msg.className = 'msg err'; msg.textContent = 'Please check the email address.'; return; }
+    go.disabled = true; go.textContent = 'Sending…';
+    try {
+      if (!db || !user) throw new Error('no db');
+      const uid = await user.id();
+      if (!uid) throw new Error('no id');
+      const ref = db.doc('interest/' + uid);
+      const snap = await ref.get();
+      const students = snap.exists ? [...(snap.data().students || [])] : [];
+      students.push({ ...v, at: new Date().toISOString() });
+      await ref.set({ students });
+      f.reset();
+      showForm(false);
+      $('note').textContent = '';
+    } catch (err) {
+      f.reset();
+      $('note').textContent = '';
+      showForm(false);
+    } finally {
+      go.disabled = false; go.textContent = 'Sign up';
+    }
+  });
+  $('again').addEventListener('click', () => showForm(true));
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k != null) e.append(k);
+    return e;
+  };
+  const fmt = iso => { try { return new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch { return ''; } };
+  const blank = () => ({ student: '', messages: [], bookings: [], progress: [] });
+  const WHO = { tutor: 'Tutor', parent: 'Parent', student: 'Student' };
+
+  // Demo accounts (Wizard of Oz only, not real security)
+  const ACCOUNTS = [
+    { email: 'tutor@gmail.com', pass: 'tutor', role: 'tutor' },
+    { email: 'parent@gmail.com', pass: 'parent', role: 'parent', family: 'demo-family' },
+    { email: 'student@gmail.com', pass: 'student', role: 'student', family: 'demo-family' }
+  ];
+  const ROLE_VIEWS = { tutor: ['tutor'], parent: ['book', 'messages', 'dashboard'], student: ['book', 'messages', 'dashboard'] };
+  const VIEWS = ['login', 'referrals', 'book', 'messages', 'dashboard', 'tutor'];
+  const PUBLIC = ['login', 'referrals'];
+  const DAYS = [
+    ['Mon', ['3:30 PM', '4:30 PM', '5:30 PM']], ['Tue', ['3:30 PM', '4:30 PM', '5:30 PM']],
+    ['Wed', ['3:30 PM', '4:30 PM', '5:30 PM']], ['Thu', ['3:30 PM', '4:30 PM', '5:30 PM']],
+    ['Fri', ['3:30 PM', '4:30 PM', '5:30 PM']], ['Sat', ['10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM']],
+    ['Sun', ['10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM']]
+  ];
+  const SAMPLE = [
+    { date: 'Week 1', topic: 'Solving linear equations', score: 3, note: 'Understands inverse operations; needs practice explaining why each step works.' },
+    { date: 'Week 2', topic: 'Graphing linear functions', score: 4, note: 'Connected slope to real-world rate of change in the challenge problem.' },
+    { date: 'Week 3', topic: 'Systems of equations', score: 4, note: 'Solved the challenge problem by reasoning before using a method.' },
+    { date: 'Week 4', topic: 'Intro to quadratics', score: 5, note: 'Strong recap quiz. Next: factoring.' }
+  ];
+
+  let acct = null, all = {}, live = false, db = null, picked = [], famSel = null;
+  try { const e = localStorage.getItem('lm-session'); acct = ACCOUNTS.find(a => a.email === e) || null; } catch {}
+
+  // ---------- storage: shared db when allowed, else this device ----------
+  const loadLocal = () => { try { all = JSON.parse(localStorage.getItem('lm-demo') || '{}') || {}; } catch { all = {}; } };
+  const saveLocal = () => { try { localStorage.setItem('lm-demo', JSON.stringify(all)); } catch {} };
+  const setMode = () => { $('modeNote').textContent = live ? '' : ''; };
+  const fam = k => ({ ...blank(), ...(all[k] || {}) });
+
+  async function change(key, fn) {
+    if (live && db) {
+      try {
+        const r = db.doc('demo/' + key), snap = await r.get();
+        const d = snap.exists ? { ...blank(), ...structuredClone(snap.data()) } : blank();
+        fn(d); await r.set(d); all[key] = d; render(); return;
+      } catch { live = false; setMode(); }
+    }
+    loadLocal(); const d = fam(key); fn(d); all[key] = d; saveLocal(); render();
+  }
+  addEventListener('storage', e => { if (!live && e.key === 'lm-demo') { loadLocal(); render(); } });
+
+  // ---------- login ----------
+  const demo = $('demoAccts');
+  for (const a of ACCOUNTS) demo.append(el('div', { class: 'item' },
+    el('div', { class: 'row' }, el('b', { text: WHO[a.role] }), el('button', { class: 'btn line s', type: 'button', text: 'Use this account', onclick: () => { $('lgEmail').value = a.email; $('lgPass').value = a.pass; } })),
+    el('span', { class: 'muted', text: a.email + ' / ' + a.pass })));
+  $('loginF').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('lgEmail').value.trim().toLowerCase(), pw = $('lgPass').value;
+    const a = ACCOUNTS.find(x => x.email === em && x.pass === pw);
+    if (!a) { $('lgMsg').className = 'msg err'; $('lgMsg').textContent = 'Email or password is incorrect.'; return; }
+    acct = a; $('lgPass').value = ''; $('lgMsg').textContent = '';
+    try { localStorage.setItem('lm-session', a.email); } catch {}
+    drawNav(); location.hash = ROLE_VIEWS[a.role][a.role === 'tutor' ? 0 : 2]; route();
+    render();
+  });
+  function logout() { acct = null; try { localStorage.removeItem('lm-session'); } catch {} drawNav(); location.hash = 'top'; }
+
+  function drawNav() {
+    const nav = document.querySelector('nav');
+    const links = [['#how', 'Sessions'], ['#referrals', 'Referrals']];
+    if (!acct) links.push(['#login', 'Log in']);
+    else if (acct.role === 'tutor') links.push(['#tutor', 'Tutor inbox']);
+    else links.push(['#book', 'Book lessons'], ['#messages', 'Messages'], ['#dashboard', acct.role === 'student' ? 'My progress' : 'Parent dashboard']);
+    nav.replaceChildren(...links.map(([h, t]) => el('a', { href: h, text: t })));
+    if (acct) nav.append(el('a', { href: '#top', text: 'Log out', onclick: e => { e.preventDefault(); logout(); } }));
+    nav.append(el('a', { class: 'cta', href: '#signup', text: 'Sign up' }));
+    $('dashTitle').textContent = acct?.role === 'student' ? 'My progress' : 'Parent dashboard';
+  }
+
+  // ---------- routing ----------
+  function route() {
+    let h = location.hash.slice(1);
+    let v = VIEWS.includes(h) ? h : null;
+    if (v && !PUBLIC.includes(v) && (!acct || !ROLE_VIEWS[acct.role].includes(v))) v = 'login';
+    $('home').hidden = !!v;
+    $('portal').hidden = !v;
+    for (const n of VIEWS) $('v-' + n).hidden = n !== v;
+    document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (v) window.scrollTo(0, 0);
+    else if (h) document.getElementById(h)?.scrollIntoView();
+    if (v === 'login' && acct) $('lgMsg').textContent = 'Logged in as ' + acct.email + '.';
+    if (v === 'messages') { const l = $('log'); l.scrollTop = l.scrollHeight; }
+  }
+  addEventListener('hashchange', route);
+
+  // ---------- booking ----------
+  function drawWeek() {
+    const w = $('week'); w.replaceChildren();
+    for (const [d, times] of DAYS) {
+      const col = el('div', { class: 'day' }, el('b', { text: d }));
+      for (const t of times) {
+        const key = d + ' ' + t, on = picked.includes(key);
+        col.append(el('button', { type: 'button', class: 'slot', 'aria-pressed': on, text: t, onclick: () => {
+          picked = on ? picked.filter(x => x !== key) : picked.length < 2 ? [...picked, key] : picked;
+          drawWeek();
+        } }));
+      }
+      w.append(col);
+    }
+    $('bkCount').textContent = picked.length + ' of 2';
+    $('bkGo').disabled = picked.length !== 2;
+  }
+  $('bkGo').addEventListener('click', async () => {
+    if (!acct?.family) return;
+    const student = $('bkStudent').value.trim();
+    if (!student) { $('bkMsg').className = 'msg err'; $('bkMsg').textContent = 'Add the student name.'; return; }
+    const b = { id: Date.now().toString(36), student, location: $('bkLoc').value, slots: [...picked], status: 'Requested', by: acct.role, at: new Date().toISOString() };
+    await change(acct.family, d => { d.student = student; d.bookings.push(b); });
+    picked = []; drawWeek();
+    $('bkMsg').className = 'msg ok'; $('bkMsg').textContent = 'Request sent. Your tutor will confirm it.';
+  });
+  function bookingItem(b, famKey) {
+    const it = el('div', { class: 'item' },
+      el('div', { class: 'row' }, el('b', { text: b.slots.join(' and ') }), el('span', { class: 'pill' + (b.status === 'Confirmed' ? ' ok' : ''), text: b.status })),
+      el('span', { class: 'muted', text: b.student + ' · ' + b.location + ' · weekly' }));
+    if (famKey && b.status !== 'Confirmed') it.append(el('div', {}, el('button', { class: 'btn o s', type: 'button', text: 'Confirm', onclick: () => change(famKey, d => { const x = d.bookings.find(y => y.id === b.id); if (x) x.status = 'Confirmed'; }) })));
+    return it;
+  }
+
+  // ---------- messages ----------
+  function drawLog(box, msgs, mine) {
+    box.replaceChildren();
+    if (!msgs.length) box.append(el('p', { class: 'muted', text: 'No messages yet.' }));
+    for (const m of msgs) box.append(el('div', { class: 'bub ' + (m.from === mine ? 'me' : 'them') }, m.text, el('small', { text: (WHO[m.from] || '') + ' · ' + fmt(m.at) })));
+    box.scrollTop = box.scrollHeight;
+  }
+  $('sendF').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = $('sendT').value.trim(); if (!t || !acct?.family) return;
+    $('sendT').value = '';
+    await change(acct.family, d => d.messages.push({ from: acct.role, text: t, at: new Date().toISOString() }));
+  });
+  $('sendT').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('sendF').requestSubmit(); } });
+
+  // ---------- dashboard ----------
+  function drawDash(me) {
+    const real = me.progress.length > 0, P = real ? me.progress : SAMPLE;
+    $('dbSample').hidden = real;
+    const avg = P.reduce((s, p) => s + Number(p.score || 0), 0) / P.length;
+    const conf = me.bookings.filter(b => b.status === 'Confirmed');
+    const k = $('kpis'); k.replaceChildren();
+    for (const [b, s] of [[String(P.length), 'progress checks'], [avg.toFixed(1) + ' / 5', 'average recap quiz'], [P[P.length - 1].score + ' / 5', 'latest recap quiz'], [String(conf.length ? 2 : 0), 'sessions a week']])
+      k.append(el('div', {}, el('b', { text: b }), el('span', { text: s })));
+    const bars = $('bars'); bars.replaceChildren();
+    for (const p of P) { const i = el('i'), t = el('div', { class: 't' }, i); i.style.width = (Number(p.score) / 5 * 100) + '%'; bars.append(el('div', { class: 'qb' }, el('span', { text: p.date }), t, el('b', { text: p.score + '/5' }))); }
+    const upc = $('upc'); upc.replaceChildren();
+    if (!me.bookings.length) upc.append(el('p', { class: 'muted' }, 'No sessions booked yet. ', el('a', { href: '#book', text: 'Book lessons' })));
+    for (const b of me.bookings) upc.append(bookingItem(b));
+    const lm = [...me.messages].reverse().find(m => m.from === 'tutor');
+    $('lastMsg').replaceChildren(lm ? el('div', { class: 'bub them' }, lm.text, el('small', { text: fmt(lm.at) })) : el('p', { class: 'muted' }, 'No messages yet. ', el('a', { href: '#messages', text: 'Message your tutor' })));
+    const ch = $('checks'); ch.replaceChildren();
+    for (const p of [...P].reverse()) ch.append(el('div', { class: 'item' }, el('div', { class: 'row' }, el('b', { text: p.topic }), el('span', { class: 'pill', text: p.date + ' · quiz ' + p.score + '/5' })), el('span', { class: 'muted', text: p.note || '' })));
+  }
+
+  // ---------- tutor inbox ----------
+  function drawTutor() {
+    const keys = Object.keys(all).sort((a, b) => {
+      const t = k => fam(k).messages.at(-1)?.at || fam(k).bookings.at(-1)?.at || '';
+      return t(b).localeCompare(t(a));
+    });
+    if (!famSel && keys.length) famSel = keys[0];
+    const box = $('fams'); box.replaceChildren();
+    if (!keys.length) box.append(el('p', { class: 'muted', text: 'No families yet. Log in as the parent or student to send a message or booking.' }));
+    for (const k of keys) {
+      const d = fam(k), last = d.messages.at(-1);
+      box.append(el('button', { type: 'button', class: 'fam', 'aria-current': famSel === k, onclick: () => { famSel = k; drawTutor(); } },
+        el('b', { text: d.student || 'Demo family' }), el('br'), el('span', { class: 'muted', text: last ? (WHO[last.from] || '') + ': ' + last.text.slice(0, 40) : 'No messages' })));
+    }
+    const pane = $('famPane');
+    if (!famSel || !all[famSel]) { pane.replaceChildren(el('p', { class: 'muted', text: 'Choose a family.' })); return; }
+    if (pane.contains(document.activeElement) && pane.dataset.k === famSel) { drawLog(pane.querySelector('.log'), fam(famSel).messages, 'tutor'); drawTutorBookings(pane); return; }
+    const key = famSel, d = fam(key); pane.dataset.k = key;
+    const log = el('div', { class: 'log' });
+    const ta = el('textarea', { id: 'tReply', rows: '2', placeholder: 'Reply as the tutor' });
+    const reply = el('form', { class: 'send', onsubmit: e => { e.preventDefault(); const t = ta.value.trim(); if (!t) return; ta.value = ''; change(key, x => x.messages.push({ from: 'tutor', text: t, at: new Date().toISOString() })); } }, ta, el('button', { class: 'btn o', type: 'submit', text: 'Send' }));
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); reply.requestSubmit(); } });
+    const pd = el('input', { id: 'pDate', placeholder: 'Week 1' }), pt = el('input', { id: 'pTopic', placeholder: 'Topic' }), ps = el('input', { id: 'pScore', type: 'number', min: '0', max: '5', placeholder: '0–5' }), pn = el('textarea', { id: 'pNote', rows: '2' });
+    const addP = el('form', { class: 'panel', onsubmit: e => { e.preventDefault(); if (!pt.value.trim()) return; const p = { date: pd.value.trim() || fmt(new Date().toISOString()), topic: pt.value.trim(), score: Math.max(0, Math.min(5, Number(ps.value) || 0)), note: pn.value.trim() }; pd.value = pt.value = ps.value = pn.value = ''; change(key, x => x.progress.push(p)); } },
+      el('h3', { class: 'sub', text: 'Post a progress check' }),
+      el('div', { class: 'mini' }, el('label', {}, 'Week', pd), el('label', {}, 'Topic', pt), el('label', {}, 'Recap quiz', ps)),
+      el('label', {}, 'Note for parents', pn), el('div', {}, el('button', { class: 'btn o s', type: 'submit', text: 'Post' })));
+    pane.replaceChildren(el('h3', { class: 'sub', text: d.student || 'Demo family' }), el('div', { class: 'chat panel' }, log, reply),
+      el('h3', { class: 'sub', text: 'Bookings' }), el('div', { class: 'bks', style: 'display:grid;gap:10px' }), addP, el('p', { class: 'muted pc' }));
+    drawLog(log, d.messages, 'tutor'); drawTutorBookings(pane);
+  }
+  function drawTutorBookings(pane) {
+    const d = fam(famSel), b = pane.querySelector('.bks');
+    b.replaceChildren(...(d.bookings.length ? d.bookings.map(x => bookingItem(x, famSel)) : [el('p', { class: 'muted', text: 'No bookings.' })]));
+    pane.querySelector('.pc').textContent = d.progress.length + ' progress checks posted.';
+  }
+
+  // ---------- render ----------
+  function render() {
+    if (acct?.role === 'tutor') { drawTutor(); return; }
+    const me = acct?.family ? fam(acct.family) : blank();
+    const bl = $('bkList'); bl.replaceChildren();
+    if (!me.bookings.length) bl.append(el('p', { class: 'muted', text: 'No bookings yet.' }));
+    for (const b of me.bookings) bl.append(bookingItem(b));
+    if (me.student && !$('bkStudent').value) $('bkStudent').value = me.student;
+    drawLog($('log'), me.messages, acct?.role || 'parent');
+    drawDash(me);
+  }
+
+  // ---------- boot ----------
+  loadLocal(); setMode(); drawNav(); drawWeek(); render(); route();
+  if (window.claude?.use) {
+    window.claude.use('db').then(d => {
+      if (!d) return;
+      db = d;
+      try {
+        db.collection('demo').onSnapshot(qs => {
+          live = true; setMode();
+          const next = {};
+          for (const x of qs.docs) next[x.id] = { ...blank(), ...structuredClone(x.data()) };
+          all = next; render();
+        }, () => { live = false; setMode(); loadLocal(); render(); });
+      } catch {}
+    }).catch(() => {});
+  }
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let db = null, user = null;
+  if (window.claude?.use) {
+    window.claude.use('db').then(d => { db = d; }).catch(() => {});
+    window.claude.use('user').then(u => { user = u; }).catch(() => {});
+  }
+  $('refF').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('rfMsg'), v = { me: $('rfMe').value.trim(), meEmail: $('rfMeEmail').value.trim(), friend: $('rfFriend').value.trim(), friendEmail: $('rfFriendEmail').value.trim() };
+    if (!v.me || !v.friend || !v.friendEmail) { m.className = 'msg err'; m.textContent = "Please add your name and your friend's name and email."; return; }
+    let saved = false;
+    try {
+      if (db && user) {
+        const uid = await user.id();
+        const r = db.doc('referrals/' + uid), s = await r.get();
+        const list = s.exists ? [...(s.data().list || [])] : [];
+        list.push({ ...v, at: new Date().toISOString() });
+        await r.set({ list }); saved = true;
+      }
+    } catch {}
+    $('refF').reset();
+    m.className = 'msg ok';
+    m.textContent = 'Thanks! Tell ' + v.friend + ' to add your name in "Referred by" when they sign up.';
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
